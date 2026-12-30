@@ -4,11 +4,26 @@ import fastifyStatic from '@fastify/static';
 import { join, dirname } from 'node:path';
 import { WebSocketServer, WebSocket } from 'ws';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { readFileSync, existsSync } from 'node:fs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 import { CITY, CANAL, BRIDGES, DERMAGA, DISTRICTS, UTILITIES, MOSQUE, TRANSPORT, LOCATIONS, ASSETS, LIFE } from '../data/city';
 
 const app = Fastify({ logger: false, trustProxy: true });
 await app.register(cors, { origin: true, methods: ['GET', 'HEAD', 'OPTIONS'] });
+/* P6: gzip halaman kota (976 KB -> ~399 KB transfer) */
+const indexGzip = (() => {
+  const f = join(__dirname, '..', 'public', 'index.html');
+  return existsSync(f) ? gzipSync(readFileSync(f), { level: 9 }) : null;
+})();
+app.get('/', async (req, reply) => {
+  if (indexGzip && String(req.headers['accept-encoding'] || '').includes('gzip')) {
+    return reply.type('text/html; charset=utf-8')
+      .header('Content-Encoding', 'gzip').header('Cache-Control', 'no-cache')
+      .send(indexGzip);
+  }
+  return reply.sendFile('index.html');
+});
 await app.register(fastifyStatic, {
   root: join(__dirname, '..', 'public'), prefix: '/', index: ['index.html'],
   setHeaders: (res, path) => {
