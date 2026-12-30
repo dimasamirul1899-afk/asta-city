@@ -4873,7 +4873,25 @@ dn("Asta City Mall",-1420,320,-1420,380,30,"shopping-bag");
   function apply(){ ov.style.background=night?"rgba(10,18,60,.42)":"rgba(10,18,60,0)"; btn.textContent=night?"Siang":"Malam"; }
   btn.onclick=function(){ night=!night; apply(); };
   var h=new Date().getHours(); if(h>=18||h<6){ night=true; apply(); }
+/* P8-02 glow lampu kanal+plaza saat malam */
+for(var i=0;i<48;i++){var a=i*Yt/48;
+  ze(new mi(.55,10,8),AMBER,623.8*H(a),4.2,623.8*W(a),1,1,1,0);
+  ze(new mi(.55,10,8),AMBER,584.3*H(a),4.2,584.3*W(a),1,1,1,0);
+}
+for(var i=0;i<16;i++){var a=i*Yt/16;
+  ze(new mi(.5,10,8),AMBER,66*H(a),4.6,66*W(a),1,1,1,0);
+}
+
 })();
+
+/* P8-02 glow lampu kanal+plaza saat malam */
+for(var i=0;i<48;i++){var a=i*Yt/48;
+  ze(new mi(.55,10,8),AMBER,623.8*H(a),4.2,623.8*W(a),1,1,1,0);
+  ze(new mi(.55,10,8),AMBER,584.3*H(a),4.2,584.3*W(a),1,1,1,0);
+}
+for(var i=0;i<16;i++){var a=i*Yt/16;
+  ze(new mi(.5,10,8),AMBER,66*H(a),4.6,66*W(a),1,1,1,0);
+}
 
 })();
 
