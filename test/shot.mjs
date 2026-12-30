@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell';
+const port = process.argv[2] || '3065', tag = process.argv[3] || 'shot';
+const browser = await chromium.launch({ executablePath: exe, args: ['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 900, height: 560 } });
+let errors = 0; page.on('pageerror', e => { if (++errors <= 5) console.log('[pageerror]', e.stack); });
+await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load', timeout: 30000 });
+await page.waitForTimeout(8000);
+await page.screenshot({ path: `shots/${tag}-air.png`, timeout: 90000 });
+await page.evaluate(() => document.querySelector('button[data-mode="walk"]').click());
+await page.waitForTimeout(3500);
+await page.screenshot({ path: `shots/${tag}-walk.png`, timeout: 90000 });
+console.log('errors:', errors);
+await browser.close(); process.exit(0);

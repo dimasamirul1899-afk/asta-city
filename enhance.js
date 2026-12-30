@@ -1,0 +1,289 @@
+/* ===== ASTA CITY enhancement layer (injected before instancing flush) =====
+   Gubernur kota: kanal -5 m, jembatan datar, masjid detail, utilitas warga.
+   Helpers in scope: ne(box) je(cylinder) ze(geom) xs(ring) En(sign) dn(pin)
+   ps(building) nl(tree) DS(lamp) mf(dome) Ce=PI H=sin W=cos Yt=2PI dA/nr dermaga */
+(function(){
+var GOLD=14001223,TEAL=1475960,DEEP=1266253,STONE=9080173,STONE2=8223859,CREAM=16774363,
+    AMBER=16768931,ORANGE=15434708,GREEN=3623001,BLUE=1212315,RED=14038052,WHITE=16777215;
+function nearBridge(i,seg){return i%(seg/32)===0}
+function boxAt(color,r,y,ang,sx,sy,sz){ne(color,r*H(ang),y,r*W(ang),sx,sy,sz,ang)}
+
+/* ---------- 1. KANAL ASTA: dinding penahan, coping, railing, promenade ---------- */
+var SEG=256;
+for(var i=0;i<SEG;i++){
+  var e=i*Yt/SEG, bridge=nearBridge(i,SEG), dermaga=(i%64===4);
+  /* retaining walls: tanah 0 -> dasar kanal -5.4 (permukaan air tepat -5.0) */
+  boxAt(i%2?STONE:STONE2,586.4,-2.7,e,15,5.4,1.2);
+  boxAt(i%2?STONE2:STONE,621.6,-2.7,e,15,5.4,1.2);
+  /* waterline stain band + gauge marks on walls */
+  boxAt(DEEP,587.05,-4.55,e,15,.9,.12);
+  boxAt(DEEP,620.95,-4.55,e,15,.9,.12);
+  if(!bridge){
+    boxAt(CREAM,585.6,.12,e,15,.24,1.7);           /* coping inner */
+    if(!dermaga)boxAt(CREAM,622.4,.12,e,15,.24,1.7);/* coping outer */
+    /* railing: top+mid rail + posts, gap at every bridge & dermaga */
+    boxAt(Dt,585.15,1.06,e,15,.09,.09); boxAt(Dt,585.15,.58,e,15,.06,.06);
+    ne(Dt,585.15*H(e),.55,585.15*W(e),.12,1.1,.12,e);
+    if(!dermaga){
+      boxAt(Dt,622.85,1.06,e,15,.09,.09); boxAt(Dt,622.85,.58,e,15,.06,.06);
+      ne(Dt,622.85*H(e),.55,622.85*W(e),.12,1.1,.12,e);
+    }
+  }
+}
+/* promenade furniture: lamps, benches, trees, life rings, bins (offset from bridges) */
+for(var i=0;i<64;i++){
+  var e=(i+.5)*Yt/64;
+  if(i%2===0){DS(584.6*H(e),584.6*W(e));DS(623.6*H(e),623.6*W(e));}
+  else{
+    /* bench facing canal, both banks */
+    boxAt(TEAL,584.4,.45,e,2.4,.12,.7); boxAt(TEAL,584.85,.85,e,2.4,.7,.12);
+    boxAt(TEAL,623.7,.45,e,2.4,.12,.7); boxAt(TEAL,623.25,.85,e,2.4,.7,.12);
+    nl(583.9*H(e+.012),583.9*W(e+.012),5.5);
+    nl(624.3*H(e-.012),624.3*W(e-.012),5.5);
+  }
+  if(i%4===1){ /* life ring + waste bin */
+    ze(new Fi(.48,.14,6,20),ORANGE,585.0*H(e),1.35,585.0*W(e),1,1,1,e);
+    je(GREEN,623.4*H(e),.45,623.4*W(e),.42,.9);
+  }
+  if(i%8===3){ /* water-quality sensor buoy in canal */
+    je(ORANGE,596*H(e),-4.72,596*W(e),.55,.55);
+    ne(Dt,596*H(e),-4.25,596*W(e),1.1,.08,.8,e);
+    je(AMBER,596*H(e),-4.05,596*W(e),.12,.3);
+  }
+}
+/* bike lane ring + zebra crossings at main bridge approaches */
+xs(638.5,3,2395827,.03); xs(569.5,3,2395827,.03);
+for(var i=0;i<8;i++){var e=i*Ce/4;
+  for(var r of[578,630])for(var o=-4;o<=4;o+=2)
+    ne(WHITE,r*H(e)+o*W(e),.1,r*W(e)-o*H(e),1.1,.03,5.5,e);
+  /* bridge lamps on main bridges */
+  for(var s of[-1,1])for(var r of[592,616])
+    DS(r*H(e)+s*10.4*W(e),r*W(e)-s*10.4*H(e));
+}
+/* dermaga: pontoon at water level + stairs from quay (0) down to pontoon (-4.6) */
+for(var i=0;i<4;i++){var e=dA(i);
+  boxAt(Ms,613.5,-4.62,e,11,.35,7);                 /* floating pontoon */
+  boxAt(TEAL,613.5,-4.38,e,11,.12,7);
+  for(var s=0;s<10;s++)                              /* stair flight */
+    boxAt(CREAM,619.5-s*.62,-.45-s*.46,e,3.2,.22,1.05);
+  for(var s of[-4.6,4.6]){                           /* mooring bollards + life ring */
+    je(Dt,(613.5)*H(e)+s*W(e),-4.15,(613.5)*W(e)-s*H(e),.22,.7);
+  }
+  ze(new Fi(.48,.14,6,20),ORANGE,620.5*H(e)+5.6*W(e),1.5,620.5*W(e)-5.6*H(e),1,1,1,e);
+  /* flood early-warning siren + water level gauge board */
+  ne(Dt,624.5*H(e)-7*W(e),3.4,624.5*W(e)+7*H(e),.22,6.8,.22,e);
+  je(RED,624.5*H(e)-7*W(e),7.1,624.5*W(e)+7*H(e),.75,1.1,ir);
+  boxAt(WHITE,620.9,-2.4,e,1.1,4.6,.14);
+  for(var g=0;g<5;g++)boxAt(g===2?RED:DEEP,620.82,-4.2+g*.95,e,.8,.16,.16);
+}
+
+/* ---------- 2. MASJID AGUNG ASTA: detail realistis ---------- */
+/* plaza marble inlay rings */
+xs(20.5,1.1,GOLD,.1); xs(23.8,.7,TEAL,.1); xs(16.8,.5,DEEP,.1);
+/* riwaq arcade around plaza (gap at south entrance) */
+for(var a=-20;a<=20;a+=4){
+  for(var p of[[a,-20],[a,20],[-20,a],[20,a]]){
+    if(p[1]===20&&Math.abs(p[0])<4)continue;
+    je(CREAM,p[0],2.25,p[1],.3,4.5);
+    je(GOLD,p[0],4.62,p[1],.46,.28);
+    je(TEAL,p[0],.22,p[1],.48,.44);
+  }
+}
+ne(TEAL,0,4.95,-20,41.5,.5,.7); ne(TEAL,-13,4.95,20,15,.5,.7); ne(TEAL,13,4.95,20,15,.5,.7);
+ne(TEAL,-20,4.95,0,.7,.5,41.5); ne(TEAL,20,4.95,0,.7,.5,41.5);
+for(var cx of[-20,20])for(var cz of[-20,20])mf(cx,cz,5.2,2.1);
+/* twin ablution fountains */
+for(var fx of[-15.5,15.5]){
+  je(STONE,fx,.45,15.5,3.1,.9,pf); je(BLUE,fx,.92,15.5,2.7,.14,pf);
+  je(CREAM,fx,1.5,15.5,.34,1.6); je(TEAL,fx,2.25,15.5,1.25,.34,Zo);
+  je(GOLD,fx,2.95,15.5,.16,.9); ze(Bn,GOLD,fx,3.55,15.5,.3,.3,.3);
+  for(var s=0;s<8;s++){var a=s*Ce/4;ne(AMBER,fx+2.55*H(a),1.05,15.5+2.55*W(a),.22,.3,.22,a);}
+}
+/* pishtaq portal (south) + pointed arch + inscription */
+for(var s of[-1,1]){
+  ne(CREAM,s*3.4,6,14.3,1.7,12,1.3);
+  ne(TEAL,s*3.4,12.25,14.3,2.1,.6,1.6);
+  je(GOLD,s*3.4,13.1,14.3,.3,1.2); ze(Bn,GOLD,s*3.4,13.95,14.3,.42,.42,.42);
+  var arch=new cn(.55,4.6,.5).rotateZ(s*.62);
+  ze(arch,TEAL,s*1.55,9.7,14.45,1,1,1);
+  ne(DEEP,s*3.4,5.5,14.98,.9,7.5,.14);
+  ne(AMBER,s*3.4,5.5,15.06,.55,6.8,.08);
+}
+ne(CREAM,0,12.25,14.3,8.6,1.1,1.3);
+ze(En("Masjid Agung Asta"),WHITE,0,11.15,15.02,.62,.62,1,0);
+/* roof parapet merlons + stone bands */
+for(var a=-12.4;a<=12.4;a+=1.65){
+  ne(TEAL,a,10.45,13.05,.85,.75,.35); ne(TEAL,a,10.45,-13.05,.85,.75,.35);
+  ne(TEAL,13.05,10.45,a,.35,.75,.85); ne(TEAL,-13.05,10.45,a,.35,.75,.85);
+}
+ne(GOLD,0,9.72,13.02,26.2,.22,.18); ne(GOLD,0,9.72,-13.02,26.2,.22,.18);
+ne(GOLD,13.02,9.72,0,.18,.22,26.2); ne(GOLD,-13.02,9.72,0,.18,.22,26.2);
+/* stained-glass panes (exterior) */
+var pane=[TEAL,AMBER,BLUE,12468231];
+for(var s of[-1,1])for(var z=-10;z<=10;z+=5)for(var y of[3.2,6.9])
+  ne(pane[Math.abs(z/5+(y>5?1:0))%4],s*13.06,y,z,.12,2.3,1.5);
+for(var x of[-10,-5,5,10])for(var y of[3.2,6.9])
+  ne(pane[Math.abs(x/5+(y>5?2:0))%4],x,y,13.06,1.5,2.3,.12);
+for(var x=-10;x<=10;x+=5)ne(pane[Math.abs(x/5+1)%4],x,7.6,-13.06,1.5,1.8,.12);
+/* dome ribs (gold meridian beads) + crescent finial */
+for(var k=0;k<16;k++){var a=k*Ce/8;
+  for(var p=.18;p<1.45;p+=.16){
+    var rr=9.62*H(p),yy=12+9.62*W(p);
+    ne(GOLD,rr*H(a),yy,rr*W(a),.2,.34,.2,a);
+  }
+}
+ze(new Fi(1.15,.17,6,28,Ce*1.4).rotateZ(Ce*.8),GOLD,0,27.3,0,1,1,1);
+je(GOLD,0,26.35,0,.09,1.5);
+/* minaret balconies, corbels, glowing slits, speakers */
+for(var mx of[-15,15])for(var mz of[-15,15]){
+  for(var by of[16.9,22.5]){
+    je(TEAL,mx,by,mz,1.95,.4); je(GOLD,mx,by+.32,mz,1.7,.16);
+    for(var k=0;k<8;k++){var a=k*Ce/4;ne(STONE,mx+1.45*H(a),by-.55,mz+1.45*W(a),.34,.8,.34,a);}
+  }
+  for(var wy of[7,11.5,19.8])ne(AMBER,mx+Math.sign(mx)*1.14,wy,mz,.12,1.5,.5);
+  je(Dt,mx,20.6,mz+Math.sign(mz)*1.35,.42,.8,ir);
+}
+/* interior: hanging lamps, dome medallion, mihrab muqarnas, minbar canopy */
+for(var lx of[-6,0,6])for(var lz of[-6,0,6]){
+  je(Dt,lx,9.2,lz,.035,3.4); ze(Bn,AMBER,lx,7.35,lz,.42,.5,.42);
+  je(GOLD,lx,7.85,lz,.3,.22,ir);
+}
+ze(new Fi(4,.14,6,48).rotateX(Ce/2),GOLD,0,11.75,0,1,1,1);
+ze(new Fi(2.2,.11,6,36).rotateX(Ce/2),TEAL,0,11.8,0,1,1,1);
+for(var t=0;t<4;t++)ne(t%2?GOLD:TEAL,0,6.1+t*.62,-11.78+t*.1,3.6-t*.7,.5,.3);
+mf(4.8,-9.6,3.4,1.25);
+for(var s of[-1,1]){ /* shoe racks + notice board at entrance */
+  ne(Ms,s*6.5,.8,15.6,3.4,1.6,.7);
+  for(var sh=0;sh<6;sh++)ne(pane[sh%4],s*6.5-1.3+sh*.52,.45+(sh%2)*.7,16.0,.4,.22,.5);
+}
+ze(En("Jadwal Salat"),WHITE,-9.5,2.6,15.4,.5,.5,1,0);
+ne(Ms,-9.5,1.1,15.35,.18,2.2,.18);
+/* wudu taps row (east) */
+ne(CREAM,16.8,.55,0,1.1,1.1,13);
+for(var z=-5;z<=5;z+=2){je(GOLD,16.15,1.25,z,.09,.5);je(BLUE,16.8,.18,z,.4,.12);}
+
+/* ---------- 3. UTILITAS & LAYANAN WARGA (tata kota gubernur) ---------- */
+function sign(text,x,y,z,scale,rot){ze(En(text),WHITE,x,y,z,scale,scale,1,rot||0)}
+/* Balai Kota: flag plaza + command sign */
+for(var fx of[-58,-52,-46]){ne(Dt,fx,7,-28,.16,14,.16);ne(fx===-52?RED:TEAL,fx+1.6,12.6,-28,3.2,1.9,.08);}
+sign("Balai Kota Asta City",-52,10.5,-33.4,1.15,0);
+dn("Balai Kota",-52,-33,-52,10,16,"landmark");
+/* Akademi: public library wing + reading garden */
+ps(58,-58,20,14,9,0,CREAM,TEAL); sign("Perpustakaan Asta",58,7.5,-50.8,.8,0);
+for(var t=0;t<5;t++)nl(48+t*5,-38,6);
+dn("Perpustakaan Asta",58,-58,58,-30,18,"graduation-cap");
+/* Pasar: UMKM stalls row */
+for(var s=0;s<8;s++){var x=-63+s*6.2;
+  ne(CREAM,x,1.4,58,4.6,2.8,3.6); ne(s%2?ORANGE:TEAL,x,3.25,58,5.4,.35,4.6);
+  ne(pane[s%4],x,1.1,60.1,3.8,1.1,.3);
+}
+sign("Sentra UMKM Asta",-41,6.4,62.5,.85,0);
+dn("Sentra UMKM Asta",-41,58,-41,86,18,"shopping-bag");
+/* Taman Kota: playground + outdoor gym */
+for(var s=0;s<6;s++){var a=s*Ce/3;
+  ne(pane[s%4],41+9*H(a),1.1,41+9*W(a),2.6,2.2,.4,a);
+  je(Dt,41+13*H(a),.8,41+13*W(a),.5,1.6);
+}
+je(ORANGE,41,3.4,41,1.6,1.2,Zo); je(Dt,41,1.4,41,.3,2.8);
+dn("Taman Bermain Asta",41,41,41,72,16,"trees");
+/* Klinik/Rumah Sakit node: ambulance bay */
+for(var s of[-1,1]){ne(WHITE,-58+s*7,1.5,-98,3,2.6,7.5);ne(RED,-58+s*7,2.95,-98,3.1,.35,7.6);
+  ne(RED,-58+s*7,1.7,-94.1,1.8,.55,.12);ne(RED,-58+s*7,1.7,-94.1,.55,1.6,.12);}
+/* Damkar: fire trucks + drill tower near Kantor Polisi/Damkar ring */
+var fk=(32.5)*Ce/18, fx2=118*H(fk), fz2=118*W(fk);
+for(var s of[-1,1]){ne(RED,fx2+s*6,1.6,fz2,3.2,2.8,9,fk);ne(AMBER,fx2+s*6,3.3,fz2,2.6,.5,3,fk);}
+je(STONE,fx2+16,11,fz2,2.6,22); je(RED,fx2+16,22.6,fz2,3.1,1.4,ir);
+/* Depo Air: reservoir tanks + treatment */
+var dk=Math.atan2(750,650), dr=875, dx=dr*H(dk), dz=dr*W(dk);
+for(var s=-1;s<=1;s++){je(BLUE,dx+s*17,5,dz,7.5,10);je(TEAL,dx+s*17,10.4,dz,7.9,.9,Zo);}
+sign("Instalasi Air Bersih",dx,13.5,dz+10,1.1,dk+Ce);
+dn("Instalasi Air Bersih",dx,dz,dx+40,dz+40,42,"map-pin");
+/* PLN node: solar canopy + battery containers */
+var pk=Math.atan2(-750,650), pr=875, px=pr*H(pk), pz=pr*W(pk);
+for(var r2=0;r2<3;r2++)for(var c2=0;c2<6;c2++){
+  var sx=px+(c2-2.5)*11*W(pk)+(r2-1)*13*H(pk), sz=pz-(c2-2.5)*11*H(pk)+(r2-1)*13*W(pk);
+  ne(Dt,sx,2.2,sz,.3,4.4,.3,pk);
+  var panel=new cn(9.5,.18,6).rotateX(-.42);
+  ze(panel,DEEP,sx,4.8,sz,1,1,1,pk);
+}
+for(var s of[-1,1])ne(TEAL,px+s*16,2.2,pz+22,11,4.4,4.5,pk);
+sign("PLTS Asta City",px,9,pz-14,1.1,pk+Ce);
+dn("PLTS Asta City",px,pz,px-40,pz+40,42,"map-pin");
+/* Industrial: recycling & waste bank */
+ps(-1180,1080,64,34,16,.7,CREAM,GREEN);
+sign("Bank Sampah & Daur Ulang",-1180,13,1062,1.3,.7+Ce);
+for(var s=0;s<6;s++)je(pane[s%4],-1210+s*12,2,1115,3.4,4);
+dn("Bank Sampah Asta",-1180,1080,-1120,1140,60,"map-pin");
+/* Metro Selatan: bus terminal + EV charging */
+for(var s=0;s<5;s++){var x=-36+s*18;
+  ne(s%2?TEAL:ORANGE,x,2.1,884,4.2,3.6,12); ne(WHITE,x,4.15,884,4.3,.5,12.2);
+  ne(DEEP,x,2.6,890.2,3.4,1.4,.15);
+}
+for(var s=0;s<6;s++){ne(WHITE,52+s*5,1,884,1.1,2,.7);ne(TEAL,52+s*5,2.15,884,1.2,.3,.8);}
+sign("Terminal & EV Charging",0,8.5,896,1.05,0);
+dn("Terminal Asta Selatan",0,884,0,930,30,"map-pin");
+/* bus shelters on outer canal ring road */
+for(var i=0;i<8;i++){var e=(i+.5)*Ce/4, r=641;
+  ne(Dt,(r)*H(e)-3*W(e),1.5,(r)*W(e)+3*H(e),.18,3,.18,e);
+  ne(Dt,(r)*H(e)+3*W(e),1.5,(r)*W(e)-3*H(e),.18,3,.18,e);
+  boxAt(TEAL,r,3.15,e,7.5,.22,2.6);
+  boxAt(ORANGE,r,1.0,e,6,.18,1.4);
+}
+/* city gates: ASTA CITY name boards */
+for(var i=0;i<4;i++){var e=i*Ce/2;
+  ze(En("ASTA CITY"),WHITE,2484*H(e),39,2484*W(e),2.2,2.2,1,e+Ce);
+}
+/* ---------- 4. UTILITAS TAHAP 2 (v2.1) ---------- */
+/* Puskesmas distrik x4 */
+var pusk=[["Puskesmas Tenggara",Ce/8],["Puskesmas Timur Laut",5*Ce/8],
+          ["Puskesmas Barat Laut",9*Ce/8],["Puskesmas Barat Daya",13*Ce/8]];
+for(var pk2 of pusk){
+  var px2=994*H(pk2[1]),pz2=994*W(pk2[1]);
+  ps(px2,pz2,34,20,12,pk2[1],CREAM,TEAL);
+  ne(RED,px2,13.2,pz2,4.6,1.1,1.1,pk2[1]); ne(RED,px2,13.2,pz2,1.1,1.1,4.6,pk2[1]);
+  ze(En(pk2[0]),WHITE,px2+13*H(pk2[1]),8,pz2+13*W(pk2[1]),.85,.85,1,pk2[1]+Ce);
+  dn(pk2[0],px2,pz2,px2+60*H(pk2[1]),pz2+60*W(pk2[1]),30,"map-pin");
+}
+/* Pintu air kanal x4 (side basin, tidak menghalangi perahu) */
+for(var i=0;i<4;i++){var e=Ce/4+i*Ce/2;
+  boxAt(BLUE,637,-4.9,e,9,.15,30);
+  boxAt(STONE,637,-2.4,e+0.008,1.4,5.2,30); boxAt(STONE,637,-2.4,e-0.008,1.4,5.2,30);
+  boxAt(Dt,624,-3.4,e,10,3.6,1.2);
+  for(var s=-3;s<=3;s+=3)ne(GOLD,(624)*H(e)+s*W(e),-1.3,(624)*W(e)-s*H(e),.5,1.1,.5,e);
+  ps(656*H(e),656*W(e),18,12,8,e,CREAM,TEAL);
+  ze(En("Pintu Air Kanal"),WHITE,648*H(e),6.5,648*W(e),.8,.8,1,e+Ce);
+  dn("Pintu Air Kanal "+(i+1),640*H(e),640*W(e),700*H(e),700*W(e),26,"map-pin");
+}
+/* Air minum publik di promenade x8 + titik daur ulang lingkar 734 x8 */
+for(var i=0;i<8;i++){var e=(i+.5)*Ce/4;
+  ne(BLUE,623.8*H(e),.75,623.8*W(e),.9,1.5,.9,e);
+  ne(WHITE,623.8*H(e),1.62,623.8*W(e),1.1,.22,1.1,e);
+  ze(En("Air Minum"),WHITE,622.9*H(e),2.3,622.9*W(e),.34,.34,1,e+Ce);
+  var rx=734*H(e),rz=734*W(e);
+  for(var b=0;b<3;b++)je(pane[b],rx+(b-1)*2.2*W(e),.85,rz-(b-1)*2.2*H(e),.85,1.7);
+  ze(En("Daur Ulang"),WHITE,rx,3.1,rz,.42,.42,1,e+Ce);
+}
+/* PLTS atap gedung publik (Balai Kota, Akademi, Pasar) */
+for(var roof of[[-41,-41],[41,-41],[-41,41]]){
+  for(var r3=0;r3<3;r3++)for(var c3=0;c3<4;c3++){
+    var panel2=new cn(5.4,.16,3.4).rotateX(-.4);
+    ze(panel2,DEEP,roof[0]-9+c3*6,18.9+r3*.5,roof[1]-6+r3*6,1,1,1);
+  }
+}
+/* Parkir sepeda di dermaga + musholla & toilet publik Dermaga Selatan */
+for(var i=0;i<4;i++){var e=dA(i);
+  for(var b=0;b<6;b++)ne(Dt,(628)*H(e)+(8+b*1.1)*W(e),.5,(628)*W(e)-(8+b*1.1)*H(e),.09,1,.09,e);
+}
+ps(34,648,16,11,7,0,CREAM,TEAL);
+sign("Musholla Dermaga",34,5.6,654.2,.65,0);
+dn("Musholla Dermaga Selatan",34,648,34,690,18,"moon-star");
+/* Hutan kota tepi Danau Lembah */
+for(var i=0;i<64;i++){var a=i*Yt/64, rr=1.12+((i*37)%10)/38;
+  var tx=1120+300*rr*H(a),tz=-1320+205*rr*W(a);
+  if(Math.hypot(tx,tz)<2380)nl(tx,tz,7+((i*13)%5));
+}
+/* Perpustakaan keliling di Taman Kota */
+ne(TEAL,58,1.9,30,3,3.2,8.5,.5); ne(WHITE,58,3.7,30,3.1,.5,8.6,.5);
+sign("Perpustakaan Keliling",58,5.2,30,.55,.5);
+
+})();
