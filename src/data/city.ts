@@ -104,6 +104,9 @@ export const UTILITIES: Asset[] = ([
   ['Pintu Air Kanal 2', 'air', 464, -464, 'Dinas Pekerjaan Umum', 'Pintu air + rumah kontrol di kanal diagonal timur laut.', ['pintu-air', 'kanal']],
   ['Pintu Air Kanal 3', 'air', -464, -464, 'Dinas Pekerjaan Umum', 'Pintu air + rumah kontrol di kanal diagonal barat laut.', ['pintu-air', 'kanal']],
   ['Pintu Air Kanal 4', 'air', -464, 464, 'Dinas Pekerjaan Umum', 'Pintu air + rumah kontrol di kanal diagonal barat daya.', ['pintu-air', 'kanal']],
+  ['RSUD Asta City', 'kesehatan', 1380, 420, 'Dinas Kesehatan', 'Rumah sakit umum daerah 5 lantai, portal IGD.', ['rsud','igd']],
+  ['Universitas Asta', 'pendidikan', 320, -1450, 'Dinas Pendidikan', 'Rektorat + 2 gedung fakultas, plaza akademik.', ['universitas','kampus']],
+  ['Asta City Mall', 'perdagangan', -1420, 320, 'Dinas Perdagangan', 'Pusat perbelanjaan fasad kaca 4 lantai.', ['mall','belanja']],
   ['Musholla Dermaga Selatan', 'ibadah', 34, 648, 'Takmir Masjid Agung', 'Musholla + toilet publik di Dermaga Selatan.', ['musholla']],
   ['Hutan Kota Danau Lembah', 'lingkungan', 1120, -1080, 'Dinas Lingkungan', '64 pohon peneduh di tepian Danau Lembah.', ['hutan-kota', 'danau']],
 ] as const).map(([name, category, x, z, owner, description, tags]) => ({

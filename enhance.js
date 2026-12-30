@@ -434,4 +434,17 @@ for(var g of gates){
   }
 }
 
+/* P7-01 landmark: RSUD, Universitas, Mall (stadion tunda tapak) */
+ps(1380,420,32,24,15,-.3,WHITE,TEAL);
+sign("RSUD Asta City",1380,16.5,420,.9,0);
+ne(RED,1380,17.8,420,3.2,1,1,0); ne(RED,1380,17.8,420,1,1,3.2,0);
+dn("RSUD Asta City",1380,420,1380,480,30,"cross");
+ps(320,-1450,30,22,12,.2,CREAM,TEAL);
+ps(268,-1420,24,18,9,.2,CREAM,GOLD); ps(372,-1420,24,18,9,.2,CREAM,GOLD);
+sign("Universitas Asta",320,13.5,-1450,.9,0);
+dn("Universitas Asta",320,-1450,320,-1390,30,"graduation-cap");
+ps(-1420,320,36,24,12,.3,CREAM,ORANGE);
+sign("Asta City Mall",-1420,13.5,320,.9,0);
+dn("Asta City Mall",-1420,320,-1420,380,30,"shopping-bag");
+
 })();
