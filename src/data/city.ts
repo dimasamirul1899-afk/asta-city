@@ -58,7 +58,7 @@ export const BRIDGES = Array.from({ length: 32 }, (_, i) => {
   const theta = i * Math.PI / 16, main = i % 8 === 0;
   return {
     id: `jembatan-${String(i + 1).padStart(2, '0')}`,
-    name: main ? `Jembatan Raya ${['Selatan', 'Tenggara', 'Timur', 'Timur Laut', 'Utara', 'Barat Laut', 'Barat', 'Barat Daya'][i / 8]}` : `Jembatan Penghubung ${i + 1}`,
+    name: main ? `Jembatan Raya ${['Selatan', 'Timur', 'Utara', 'Barat'][i / 8]}` : `Jembatan Penghubung ${i + 1}`,
     index: i, angleRad: Math.round(theta * 10000) / 10000,
     position: polar(604, theta, 0.08), widthM: main ? 22 : 12, spanM: 42,
     deckElevationM: 0.08, slopeDeg: 0, flat: true,
