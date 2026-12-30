@@ -4745,6 +4745,34 @@ for(var i=0;i<32;i++){
   ze(En("Jembatan "+String(i+1).padStart(2,"0")),WHITE,nx,3.35,nz,.5,.5,1,a+Ce);
 }
 
+/* P1-02 (kolaborasi ChatGPT): taman bermain berbentuk, kanopi UMKM,
+   pot/lampu Balai Kota, bangku baca perpustakaan. */
+/* perosotan (41,41): menara + seluncuran miring + tangga */
+ne(TEAL,41,1.5,38.5,2.2,3,2.2);
+var slide=new cn(1.1,.16,5.2).rotateX(.62); ze(slide,ORANGE,41,1.55,42.6,1,1,1);
+for(var s=0;s<5;s++)ne(Dt,41,.5+s*.62,37.1-s*.12,1.4,.1,.4);
+/* ayunan (50,41) */
+for(var s of[-1,1]){var leg=new cn(.14,3.4,.14).rotateZ(s*.32); ze(leg,Dt,50+s*2.1,1.6,41,1,1,1);}
+ne(Dt,50,3.25,41,4.6,.16,.16);
+for(var s of[-1,1]){ne(Dt,50+s*1.1,2.2,41,.05,2.1,.05); ne(RED,50+s*1.1,1.12,41,.85,.1,.45);}
+/* jungkat-jungkit (32,41) */
+je(Dt,32,.55,41,.7,1.1);
+var plank=new cn(4.6,.14,.55).rotateZ(.16); ze(plank,AMBER,32,1.25,41,1,1,1);
+ne(TEAL,29.9,1.62,41,.7,.12,.5); ne(TEAL,34.1,.95,41,.7,.12,.5);
+/* permukaan karet taman */
+je(2395827,41,.05,41,15,.1);
+/* kanopi miring + keranjang buah UMKM */
+for(var s=0;s<8;s++){var x=-63+s*6.2;
+  var can=new cn(5.2,.14,3.4).rotateX(-.34); ze(can,s%2?TEAL:ORANGE,x,3.75,59.6,1,1,1);
+  je(9080173,x-1.5,.45,60.9,.85,.9); je(pane[s%4],x-1.5,1.0,60.9,.8,.35);
+  je(9080173,x+1.5,.45,60.9,.85,.9); je(pane[(s+1)%4],x+1.5,1.0,60.9,.8,.35);
+}
+/* pot bunga + lampu pintu Balai Kota */
+for(var s of[-1,1]){je(STONE,-52+s*5,.5,-27,1.5,1); je(GREEN,-52+s*5,1.2,-27,1.3,.6); DS(-52+s*9,-27);}
+/* portal + bangku baca perpustakaan (fasad selatan z=-51) */
+ne(TEAL,58,2.6,-50.7,4.6,5.2,.5); ne(GOLD,58,5.45,-50.7,5.4,.5,.7);
+for(var b=0;b<3;b++){ne(TEAL,52+b*6,.48,-45,2.6,.14,.75); ne(TEAL,52+b*6,.92,-44.55,2.6,.8,.14);}
+
 })();
 
 /* ===== ASTA CITY LIFE LAYER (v2.1) — kota hidup =====
