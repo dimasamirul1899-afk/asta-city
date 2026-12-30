@@ -116,10 +116,10 @@ var busStripe=inst(new cn(2.64,.34,10.4),buses.length);
 
 /* ---------- pedestrians: canal promenade, mosque plaza, taman ---------- */
 var peds=[];
-for(var i=0;i<72;i++)peds.push({kind:'canal',r:i%2?623.8:584.3,theta:rnd()*Yt,
+for(var i=0;i<72;i++)peds.push({kind:'canal',r:i%2?623.8:582.5,theta:rnd()*Yt,
   dir:i%3?1:-1,speed:1.15+rnd()*.5,phase:rnd()*6.28,
   cloth:CLOTH[i%CLOTH.length],skin:SKIN[i%SKIN.length]});
-for(var i=0;i<28;i++)peds.push({kind:'plaza',r:21+rnd()*4,theta:rnd()*Yt,
+for(var i=0;i<28;i++)peds.push({kind:'plaza',r:27+rnd()*6,theta:rnd()*Yt,
   dir:i%2?1:-1,speed:.9+rnd()*.5,phase:rnd()*6.28,
   cloth:CLOTH[(i*3)%CLOTH.length],skin:SKIN[(i+1)%SKIN.length]});
 for(var i=0;i<20;i++)peds.push({kind:'taman',r:8+rnd()*14,theta:rnd()*Yt,
