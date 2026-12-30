@@ -209,7 +209,7 @@ function tick(now){
   }
   finish(carBody);finish(carCab);finish(carWheel);finish(carHub);finish(carLight);finish(carGrille);finish(carMirror);
   train.x+=train.dir*train.speed*dt;
-  if(train.x>2050){train.x=2050;train.dir=-1} if(train.x<-2050){train.x=-2050;train.dir=1}
+  if(train.x>1650){train.x=1650;train.dir=-1} if(train.x<-1650){train.x=-1650;train.dir=1}
   var trot=train.dir>0?Ce/2:-Ce/2;
   for(i=0;i<TRAIN_CARS;i++){
     var tx=train.x-train.dir*i*14.1;

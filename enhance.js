@@ -245,7 +245,7 @@ for(var i=0;i<8;i++){var e=(i+.5)*Ce/4, r=641;
 }
 /* city gates: ASTA CITY name boards */
 for(var i=0;i<4;i++){var e=i*Ce/2;
-  ze(En("ASTA CITY"),WHITE,2484*H(e),39,2484*W(e),2.2,2.2,1,e+Ce);
+  ze(En("ASTA CITY"),WHITE,2484*H(e),34,2484*W(e),2.2,2.2,1,e+Ce);
 }
 /* ---------- 4. UTILITAS TAHAP 2 (v2.1) ---------- */
 /* Puskesmas distrik x4 */
@@ -273,7 +273,7 @@ for(var i=0;i<8;i++){var e=(i+.5)*Ce/4;
   ne(BLUE,623.8*H(e),.75,623.8*W(e),.9,1.5,.9,e);
   ne(WHITE,623.8*H(e),1.62,623.8*W(e),1.1,.22,1.1,e);
   ze(En("Air Minum"),WHITE,622.9*H(e),2.3,622.9*W(e),.34,.34,1,e+Ce);
-  var rx=734*H(e),rz=734*W(e);
+  var rx=746*H(e),rz=746*W(e);
   for(var b=0;b<3;b++)je(pane[b],rx+(b-1)*2.2*W(e),.85,rz-(b-1)*2.2*H(e),.85,1.7);
   ze(En("Daur Ulang"),WHITE,rx,3.1,rz,.42,.42,1,e+Ce);
 }
@@ -334,7 +334,7 @@ for(var i=0;i<32;i++){
     for(var r=-18;r<=18;r+=9)
       je(AMBER,ex+r*H(a),1.32,ez+r*W(a),.22,.22);
   }
-  var nx=628*H(a), nz=628*W(a);
+  var nx=628*H(a)+9*W(a), nz=628*W(a)-9*H(a);
   ne(Dt,nx,1.5,nz,.18,3,.18,a);
   ze(En("Jembatan "+String(i+1).padStart(2,"0")),WHITE,nx,3.35,nz,.5,.5,1,a+Ce);
 }
@@ -400,7 +400,7 @@ for(var i=0;i<8;i++){var a=(i+.5)*Ce/4, hx=641*H(a), hz=641*W(a);
 }
 
 /* P3-01 (kolaborasi ChatGPT): puskesmas, PLTS, reservoir. */
-for(var pu of pusk){var a=pu[1], cx=994*H(a), cz=994*W(a);
+for(var pu of pusk){var a=pu[1], cx=1026*H(a), cz=1026*W(a);
   var can=new cn(9,.18,4).rotateX(-.2); ze(can,TEAL,cx-12*H(a),4.4,cz-12*W(a),1,1,1,a);
   sign("IGD 24 Jam",cx-13*H(a),5.6,cz-13*W(a),.6,a+Ce);
   ne(WHITE,cx-16*H(a),.05,cz-16*W(a),7,.06,4.5,a);
