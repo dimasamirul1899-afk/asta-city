@@ -3,7 +3,7 @@ const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-12
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 900, height: 560 } });
 let errors = 0; page.on('pageerror', e => { if (++errors <= 3) console.log('[pageerror]', e.message); });
-await page.goto('http://127.0.0.1:3079/', { waitUntil: 'load', timeout: 30000 });
+await page.goto('http://127.0.0.1:3080/', { waitUntil: 'load', timeout: 30000 });
 await page.waitForTimeout(7000);
 await page.mouse.move(450, 430);
 for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -800); await page.waitForTimeout(400); }

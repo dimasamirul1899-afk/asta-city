@@ -193,11 +193,23 @@ for(var s=0;s<6;s++){var a=s*Ce/3;
 je(ORANGE,41,3.4,41,1.6,1.2,Zo); je(Dt,41,1.4,41,.3,2.8);
 dn("Taman Bermain Asta",41,41,41,72,16,"trees");
 /* Klinik/Rumah Sakit node: ambulance bay */
-for(var s of[-1,1]){ne(WHITE,-58+s*7,1.5,-98,3,2.6,7.5);ne(RED,-58+s*7,2.95,-98,3.1,.35,7.6);
-  ne(RED,-58+s*7,1.7,-94.1,1.8,.55,.12);ne(RED,-58+s*7,1.7,-94.1,.55,1.6,.12);}
+for(var s of[-1,1]){var ax=-58+s*7;
+  ne(WHITE,ax,1.55,-99,2.9,2.5,5.6); ne(WHITE,ax,1.25,-95.6,2.7,1.9,1.6);
+  ne(DEEP,ax,1.75,-94.75,2.3,.85,.15); ne(RED,ax,2.95,-99,3.0,.32,5.8);
+  ne(RED,ax,1.9,-94.7,1.5,.45,.12); ne(RED,ax,1.9,-94.7,.45,1.35,.12);
+  je(RED,ax,3.35,-96.4,.55,.4);
+  for(var w of[-1,1])for(var wz of[-97,-101.2])ze(new Fi(.42,.17,8,16).rotateY(Ce/2),Dt,ax+w*1.42,.55,wz,1,1,1);
+}
 /* Damkar: fire trucks + drill tower near Kantor Polisi/Damkar ring */
 var fk=(32.5)*Ce/18, fx2=118*H(fk), fz2=118*W(fk);
-for(var s of[-1,1]){ne(RED,fx2+s*6,1.6,fz2,3.2,2.8,9,fk);ne(AMBER,fx2+s*6,3.3,fz2,2.6,.5,3,fk);}
+for(var s of[-1,1]){var tx=fx2+s*6;
+  ne(RED,tx,1.7,fz2-1,3.1,2.7,6.4,fk); ne(RED,tx,1.45,fz2+3.4,2.9,2.2,2.6,fk);
+  ne(DEEP,tx,2.05,fz2+4.75,2.4,.95,.15,fk);
+  ne(WHITE,tx,3.25,fz2-1,2.7,.45,5.6,fk);
+  var lad=new cn(.9,.14,6.8).rotateX(-.1); ze(lad,AMBER,tx,3.65,fz2-1,1,1,1,fk);
+  je(RED,tx,3.05,fz2+3.4,.6,.45);
+  for(var w of[-1,1])for(var wz of[-2.6,3.2])ze(new Fi(.5,.2,8,16).rotateY(Ce/2),Dt,tx+w*1.5*W(fk)+wz*H(fk),.62,fz2-w*1.5*H(fk)+wz*W(fk),1,1,1,fk);
+}
 je(STONE,fx2+16,11,fz2,2.6,22); je(RED,fx2+16,22.6,fz2,3.1,1.4,ir);
 /* Depo Air: reservoir tanks + treatment */
 var dk=Math.atan2(750,650), dr=875, dx=dr*H(dk), dz=dr*W(dk);
@@ -385,6 +397,20 @@ for(var i=0;i<8;i++){var a=(i+.5)*Ce/4, hx=641*H(a), hz=641*W(a);
   for(var s of[-1,1])ne(Dt,hx+s*2.2*W(a),1.55,hz-s*2.2*H(a),.14,3.1,.14,a);
   ne(AMBER,hx,.55,hz,3.6,.14,.7,a);
   sign("Halte Kanal "+(i+1),hx,3.9,hz,.42,a+Ce);
+}
+
+/* P3-01 (kolaborasi ChatGPT): puskesmas, PLTS, reservoir. */
+for(var pu of pusk){var a=pu[1], cx=994*H(a), cz=994*W(a);
+  var can=new cn(9,.18,4).rotateX(-.2); ze(can,TEAL,cx-12*H(a),4.4,cz-12*W(a),1,1,1,a);
+  sign("IGD 24 Jam",cx-13*H(a),5.6,cz-13*W(a),.6,a+Ce);
+  ne(WHITE,cx-16*H(a),.05,cz-16*W(a),7,.06,4.5,a);
+  ne(RED,cx-16*H(a),.1,cz-16*W(a),2.2,.06,.6,a); ne(RED,cx-16*H(a),.1,cz-16*W(a),.6,.06,2.2,a);
+}
+sign("Awas Tegangan Tinggi",px,3.2,pz-20,.7,pk+Ce);
+for(var s=-1;s<=1;s++){
+  sign("Reservoir 0"+(s+2),dx+s*17,7.5,dz+7.8,.65,0);
+  je(Dt,dx+s*17+8.5,1.2,dz,.45,2.4);
+  ne(Dt,dx+s*17,10.95,dz,15.4,.12,.12);
 }
 
 })();
