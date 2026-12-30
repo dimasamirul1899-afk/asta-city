@@ -4700,6 +4700,30 @@ for(var i=0;i<64;i++){var a=i*Yt/64, rr=1.12+((i*37)%10)/38;
 ne(TEAL,58,1.9,30,3,3.2,8.5,.5); ne(WHITE,58,3.7,30,3.1,.5,8.6,.5);
 sign("Perpustakaan Keliling",58,5.2,30,.55,.5);
 
+/* P0-01 (kolaborasi ChatGPT): plaza Masjid Agung — paving ring, planter,
+   bangku, lampu plaza; ditaruh di antara jalan radial (kelipatan 45 deg
+   dikosongkan) agar tidak menutup akses. */
+xs(38,7,16185078,.06); xs(52,5,14803425,.05); xs(64,4,16185078,.04);
+for(var i=0;i<16;i++){
+  var a=(i+.5)*Yt/16;
+  /* planter melingkar + bunga */
+  je(STONE,44*H(a),.35,44*W(a),3.4,.7);
+  je(GREEN,44*H(a),.85,44*W(a),3.0,.5);
+  for(var f=0;f<5;f++){var fa=a+f*1.256;
+    je(pane[f%4],44*H(a)+1.1*H(fa),1.18,44*W(a)+1.1*W(fa),.34,.3);}
+  /* bangku menghadap masjid */
+  ne(TEAL,57*H(a),.48,57*W(a),2.6,.14,.75,a);
+  ne(TEAL,57.45*H(a),.92,57.45*W(a),2.6,.8,.14,a);
+  ne(Dt,57*H(a)-1*W(a),.24,57*W(a)+1*H(a),.12,.48,.6,a);
+  ne(Dt,57*H(a)+1*W(a),.24,57*W(a)-1*H(a),.12,.48,.6,a);
+  if(i%2===0)DS(66*H(a),66*W(a));
+}
+/* air mancur plaza selatan + utara (di sumbu, di luar tapak masjid) */
+for(var s of[-1,1]){
+  je(STONE,0,.4,s*34,7,.8); je(BLUE,0,.86,s*34,6.2,.14);
+  je(CREAM,0,1.7,s*34,.8,1.8); je(GOLD,0,2.85,s*34,.5,.5);
+}
+
 })();
 
 /* ===== ASTA CITY LIFE LAYER (v2.1) — kota hidup =====
