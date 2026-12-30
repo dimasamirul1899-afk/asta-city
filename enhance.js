@@ -221,10 +221,6 @@ sign("Bank Sampah & Daur Ulang",-1180,13,1062,1.3,.7+Ce);
 for(var s=0;s<6;s++)je(pane[s%4],-1210+s*12,2,1115,3.4,4);
 dn("Bank Sampah Asta",-1180,1080,-1120,1140,60,"map-pin");
 /* Metro Selatan: bus terminal + EV charging */
-for(var s=0;s<5;s++){var x=-36+s*18;
-  ne(s%2?TEAL:ORANGE,x,2.1,884,4.2,3.6,12); ne(WHITE,x,4.15,884,4.3,.5,12.2);
-  ne(DEEP,x,2.6,890.2,3.4,1.4,.15);
-}
 for(var s=0;s<6;s++){ne(WHITE,52+s*5,1,884,1.1,2,.7);ne(TEAL,52+s*5,2.15,884,1.2,.3,.8);}
 sign("Terminal & EV Charging",0,8.5,896,1.05,0);
 dn("Terminal Asta Selatan",0,884,0,930,30,"map-pin");
@@ -358,5 +354,37 @@ for(var s of[-1,1]){je(STONE,-52+s*5,.5,-27,1.5,1); je(GREEN,-52+s*5,1.2,-27,1.3
 /* portal + bangku baca perpustakaan (fasad selatan z=-51) */
 ne(TEAL,58,2.6,-50.7,4.6,5.2,.5); ne(GOLD,58,5.45,-50.7,5.4,.5,.7);
 for(var b=0;b<3;b++){ne(TEAL,52+b*6,.48,-45,2.6,.14,.75); ne(TEAL,52+b*6,.92,-44.55,2.6,.8,.14);}
+
+/* P2-01 (kolaborasi ChatGPT): dermaga, stasiun monorel, terminal, halte. */
+/* dermaga: kanopi tunggu, bangku, papan nama, fender ponton */
+for(var i=0;i<4;i++){var a=dA(i);
+  var cx=630*H(a),cz=630*W(a);
+  var can=new cn(7,.18,4).rotateX(-.18); ze(can,TEAL,cx,3.6,cz,1,1,1,a);
+  for(var s of[-1,1])ne(Dt,cx+s*3*W(a),1.8,cz-s*3*H(a),.16,3.6,.16,a);
+  ne(TEAL,cx,.55,cz,4.5,.14,.8,a); ne(TEAL,cx+.45*H(a),1.0,cz+.45*W(a),4.5,.75,.14,a);
+  sign("Dermaga "+nr[i],625*H(a),3.0,625*W(a),.6,a+Ce);
+  for(var f=-4;f<=4;f+=2)je(Dt,610.5*H(a)+f*W(a),-4.5,610.5*W(a)-f*H(a),.55,1.1);
+}
+/* stasiun monorel: bangku peron, marka aman, papan nama beda */
+var stNames=["Stasiun Monorel Barat","Stasiun Monorel Tengah","Stasiun Monorel Timur"];
+for(var si=0;si<3;si++){var sx=[-1200,0,1200][si];
+  ne(AMBER,sx,18.12,1005.2,70,.06,.5);
+  for(var b=-24;b<=24;b+=12){ne(TEAL,sx+b,18.7,1008,3.4,.16,.85); ne(TEAL,sx+b,19.2,1008.5,3.4,.8,.16);}
+  sign(stNames[si],sx,26.5,1011.2,1.0,0);
+  sign("Peron 1",sx-30,22.5,1008,.55,0);
+}
+/* terminal: marka bay kosong (bus balok statis dihapus), papan info */
+for(var s=0;s<5;s++){var x=-36+s*18;
+  ne(WHITE,x-2.2,.06,884,.25,.05,14); ne(WHITE,x+2.2,.06,884,.25,.05,14);
+  sign("Bay "+(s+1),x,3.4,876,.55,0);
+}
+sign("Jadwal Keberangkatan",0,4.6,899,.8,0);
+/* 8 halte kanal r=641 */
+for(var i=0;i<8;i++){var a=(i+.5)*Ce/4, hx=641*H(a), hz=641*W(a);
+  var hc=new cn(5,.16,2.4).rotateX(-.15); ze(hc,TEAL,hx,3.1,hz,1,1,1,a);
+  for(var s of[-1,1])ne(Dt,hx+s*2.2*W(a),1.55,hz-s*2.2*H(a),.14,3.1,.14,a);
+  ne(AMBER,hx,.55,hz,3.6,.14,.7,a);
+  sign("Halte Kanal "+(i+1),hx,3.9,hz,.42,a+Ce);
+}
 
 })();
