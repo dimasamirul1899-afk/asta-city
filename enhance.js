@@ -5,7 +5,13 @@
 (function(){
 var GOLD=14001223,TEAL=1475960,DEEP=1266253,STONE=9080173,STONE2=8223859,CREAM=16774363,
     AMBER=16768931,ORANGE=15434708,GREEN=3623001,BLUE=1212315,RED=14038052,WHITE=16777215;
-function nearBridge(i,seg){return i%(seg/32)===0}
+function nearBridge(i,seg){
+  /* celah railing selebar jembatan + margin, bukan 1 segmen (P1-A) */
+  var a=i*Yt/seg, bi=Math.round(a/(Yt/32))%32, ba=bi*Yt/32;
+  var d=Math.abs(a-ba); d=Math.min(d,Yt-d);
+  var halfW=(bi%8===0?22:12)/2+1.2;
+  return d*604<halfW;
+}
 function boxAt(color,r,y,ang,sx,sy,sz){ne(color,r*H(ang),y,r*W(ang),sx,sy,sz,ang)}
 
 /* ---------- 1. KANAL ASTA: dinding penahan, coping, railing, promenade ---------- */
@@ -308,6 +314,21 @@ for(var i=0;i<16;i++){
 for(var s of[-1,1]){
   je(STONE,0,.4,s*34,7,.8); je(BLUE,0,.86,s*34,6.2,.14);
   je(CREAM,0,1.7,s*34,.8,1.8); je(GOLD,0,2.85,s*34,.5,.5);
+}
+
+/* P1-B (kolaborasi ChatGPT): nomor jembatan 01-32, reflektor tepi,
+   parapet dekoratif di luar jalur kendaraan/pejalan kaki. */
+for(var i=0;i<32;i++){
+  var a=i*Ce/16, bw=i%8===0?22:12;
+  for(var s of[-1,1]){
+    var ex=604*H(a)+s*(bw/2+.35)*W(a), ez=604*W(a)-s*(bw/2+.35)*H(a);
+    ne(TEAL,ex,.95,ez,.28,.5,42,a);
+    for(var r=-18;r<=18;r+=9)
+      je(AMBER,ex+r*H(a),1.32,ez+r*W(a),.22,.22);
+  }
+  var nx=628*H(a), nz=628*W(a);
+  ne(Dt,nx,1.5,nz,.18,3,.18,a);
+  ze(En("Jembatan "+String(i+1).padStart(2,"0")),WHITE,nx,3.35,nz,.5,.5,1,a+Ce);
 }
 
 })();
