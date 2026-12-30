@@ -245,7 +245,7 @@ for(var i=0;i<4;i++){var e=i*Ce/2;
 var pusk=[["Puskesmas Tenggara",Ce/8],["Puskesmas Timur Laut",5*Ce/8],
           ["Puskesmas Barat Laut",9*Ce/8],["Puskesmas Barat Daya",13*Ce/8]];
 for(var pk2 of pusk){
-  var px2=994*H(pk2[1]),pz2=994*W(pk2[1]);
+  var px2=1026*H(pk2[1]),pz2=1026*W(pk2[1]);
   ps(px2,pz2,34,20,12,pk2[1],CREAM,TEAL);
   ne(RED,px2,13.2,pz2,4.6,1.1,1.1,pk2[1]); ne(RED,px2,13.2,pz2,1.1,1.1,4.6,pk2[1]);
   ze(En(pk2[0]),WHITE,px2+13*H(pk2[1]),8,pz2+13*W(pk2[1]),.85,.85,1,pk2[1]+Ce);
@@ -361,7 +361,7 @@ for(var b=0;b<3;b++){ne(TEAL,52+b*6,.48,-45,2.6,.14,.75); ne(TEAL,52+b*6,.92,-44
 /* P2-01 (kolaborasi ChatGPT): dermaga, stasiun monorel, terminal, halte. */
 /* dermaga: kanopi tunggu, bangku, papan nama, fender ponton */
 for(var i=0;i<4;i++){var a=dA(i);
-  var cx=630*H(a),cz=630*W(a);
+  var cx=621*H(a)+5.5*W(a),cz=621*W(a)-5.5*H(a);
   var can=new cn(7,.18,4).rotateX(-.18); ze(can,TEAL,cx,3.6,cz,1,1,1,a);
   for(var s of[-1,1])ne(Dt,cx+s*3*W(a),1.8,cz-s*3*H(a),.16,3.6,.16,a);
   ne(TEAL,cx,.55,cz,4.5,.14,.8,a); ne(TEAL,cx+.45*H(a),1.0,cz+.45*W(a),4.5,.75,.14,a);
@@ -406,7 +406,7 @@ for(var s=-1;s<=1;s++){
 
 /* P4-01 (kolaborasi ChatGPT): distrik, danau, gerbang. */
 var districts=["Pemerintahan","Pendidikan","Perbelanjaan","Taman","Niaga","Permukiman","Industri","Hunian Selatan"];
-for(var i=0;i<8;i++){var a=(i+.5)*Ce/4, dx=1500*H(a), dz=1500*W(a);
+for(var i=0;i<8;i++){var a=(i+.5)*Ce/4, dx=1500*H(a)+10*W(a), dz=1500*W(a)-10*H(a);
   ne(Dt,dx,2.2,dz,.22,4.4,.22,a);
   sign("Distrik "+districts[i],dx,5.0,dz,.85,a+Ce);
   for(var tr=0;tr<6;tr++){var ta=a+(tr-2.5)*.018, rr=1420+((i*37+tr*53)%160);
@@ -435,16 +435,16 @@ for(var g of gates){
 }
 
 /* P7-01 landmark: RSUD, Universitas, Mall (stadion tunda tapak) */
-ps(1380,420,32,24,15,-.3,WHITE,TEAL);
-sign("RSUD Asta City",1380,16.5,420,.9,0);
-ne(RED,1380,17.8,420,3.2,1,1,0); ne(RED,1380,17.8,420,1,1,3.2,0);
+ps(1369,417,32,24,15,-.3,WHITE,TEAL);
+sign("RSUD Asta City",1369,13.5,417,.9,0);
+ne(RED,1369,15.8,417,3.2,1,1,0); ne(RED,1369,15.8,417,1,1,3.2,0);
 dn("RSUD Asta City",1380,420,1380,480,30,"cross");
 ps(320,-1450,30,22,12,.2,CREAM,TEAL);
-ps(268,-1420,24,18,9,.2,CREAM,GOLD); ps(372,-1420,24,18,9,.2,CREAM,GOLD);
-sign("Universitas Asta",320,13.5,-1450,.9,0);
+ps(268,-1438,24,18,9,.2,CREAM,GOLD); ps(372,-1438,24,18,9,.2,CREAM,GOLD);
+sign("Universitas Asta",320,10.5,-1450,.9,0);
 dn("Universitas Asta",320,-1450,320,-1390,30,"graduation-cap");
-ps(-1420,320,36,24,12,.3,CREAM,ORANGE);
-sign("Asta City Mall",-1420,13.5,320,.9,0);
+ps(-1400,316,36,24,12,.3,CREAM,ORANGE);
+sign("Asta City Mall",-1400,10.5,316,.9,0);
 dn("Asta City Mall",-1420,320,-1420,380,30,"shopping-bag");
 
 /* P8-01 siklus siang-malam: overlay langit + tombol */
@@ -470,7 +470,7 @@ for(var i=0;i<16;i++){var a=i*Yt/16;
 
 })();
 
-/* P8-02 glow lampu kanal+plaza saat malam */
+
 for(var i=0;i<48;i++){var a=i*Yt/48;
   ze(new mi(.55,10,8),AMBER,623.8*H(a),4.2,623.8*W(a),1,1,1,0);
   ze(new mi(.55,10,8),AMBER,584.3*H(a),4.2,584.3*W(a),1,1,1,0);
