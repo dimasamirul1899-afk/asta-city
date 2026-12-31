@@ -4929,7 +4929,7 @@ window.astaLoadGLB=function(url,px,pz,scale,rotY){
   var inp=document.createElement("input"); inp.type="file"; inp.accept=".glb"; inp.style.display="none";
   document.body.appendChild(inp);
   var btn=document.createElement("button"); btn.textContent="Muat GLB";
-  btn.style.cssText="position:fixed;left:14px;bottom:132px;z-index:20;padding:9px 16px;border:0;border-radius:999px;background:#00435c;color:#fff;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)";
+  btn.style.cssText="position:fixed;left:14px;bottom:186px;z-index:20;padding:9px 16px;border:0;border-radius:999px;background:#00435c;color:#fff;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)";
   document.body.appendChild(btn);
   btn.onclick=function(){inp.click()};
   inp.onchange=function(){var f=inp.files[0]; if(!f)return;
@@ -4941,6 +4941,7 @@ window.astaLoadGLB=function(url,px,pz,scale,rotY){
 sign("Miniatur Masjid (GLB)",190,22,190,.8,0);
 sign("Avanza Bung Asta",60,3.2,95,.7,0);
 dn("Avanza Bung Asta",60,95,60,140,22,"car");
+je(Dt,60,95,.35,26); ne(60,26.5,95,2.2,1.1,2.2,RED);
 dn("Miniatur Masjid GLB",190,190,190,250,26,"landmark");
 
 })();
