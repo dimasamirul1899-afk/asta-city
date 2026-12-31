@@ -4944,6 +4944,14 @@ dn("Avanza Bung Asta",14,46,14,90,22,"car");
 je(Dt,14,46,.35,26); ne(14,26.5,46,2.2,1.1,2.2,RED);
 dn("Miniatur Masjid GLB",190,190,190,250,26,"landmark");
 
+/* Pohon mangga GLB Bung Asta: plaza + promenade kanal */
+(function(){
+  var spots=[];
+  for(var i=0;i<16;i++){var a=i/16*Yt; spots.push([H(a)*50,W(a)*50]);}
+  for(var i=0;i<8;i++){var a=i/8*Yt+.1; spots.push([H(a)*580,W(a)*580]); spots.push([H(a)*628,W(a)*628]);}
+  spots.forEach(function(s,i){window.astaLoadGLB("/assets/pohon-mangga.glb",s[0],s[1],1.15,(i%7)*.9);});
+})();
+
 })();
 
 /* ===== ASTA CITY LIFE LAYER (v2.1) — kota hidup =====
