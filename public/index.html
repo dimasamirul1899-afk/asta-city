@@ -4887,6 +4887,17 @@ for(var i=0;i<16;i++){var a=i*Yt/16;
 
 
 
+/* P7-02 perumahan Hunian Selatan + kawasan industri */
+for(var i=0;i<12;i++){var hx=-420+(i%6)*36, hz=1240+Math.floor(i/6)*44;
+  ps(hx,hz,16,13,7+(i%3),0,i%2?CREAM:WHITE,i%3?ORANGE:TEAL);}
+sign("Hunian Asta",-330,9.5,1240,.85,0);
+dn("Hunian Asta",-330,1262,-330,1322,30,"home");
+for(var i=0;i<4;i++){var ix=1180+i*70, iz=1180;
+  ps(ix,iz,44,30,12,0,STONE,DEEP);
+  je(Dt,ix+16,iz-8,1.6,18);}
+sign("Sentra Industri Asta",1285,14.5,1180,.9,0);
+dn("Sentra Industri Asta",1285,1180,1285,1240,30,"factory");
+
 })();
 
 /* ===== ASTA CITY LIFE LAYER (v2.1) — kota hidup =====
