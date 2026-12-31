@@ -522,12 +522,12 @@ window.astaLoadGLB=function(url,px,pz,scale,rotY){
     window.astaLoadGLB(URL.createObjectURL(f),120,120,1,0).then(function(n){
       btn.textContent="GLB dimuat ("+n+" mesh)";});};
   window.astaLoadGLB("/assets/masjid-agung-asta-city.glb",190,190,.45,0);
-  window.astaLoadGLB("/assets/avanza.glb",60,95,1,0);
+  window.astaLoadGLB("/assets/avanza.glb",14,46,1,0);
 })();
 sign("Miniatur Masjid (GLB)",190,22,190,.8,0);
-sign("Avanza Bung Asta",60,3.2,95,.7,0);
-dn("Avanza Bung Asta",60,95,60,140,22,"car");
-je(Dt,60,95,.35,26); ne(60,26.5,95,2.2,1.1,2.2,RED);
+sign("Avanza Bung Asta",14,3.2,46,.7,0);
+dn("Avanza Bung Asta",14,46,14,90,22,"car");
+je(Dt,14,46,.35,26); ne(14,26.5,46,2.2,1.1,2.2,RED);
 dn("Miniatur Masjid GLB",190,190,190,250,26,"landmark");
 
 })();
