@@ -4954,6 +4954,35 @@ dn("Miniatur Masjid GLB",215,165,215,225,26,"landmark");
   spots.forEach(function(s,i){window.astaLoadGLB("/assets/pohon-mangga.glb",s[0],s[1],1.15,(i%7)*.9);});
 })();
 
+/* P8-03 cuaca: cerah/mendung/hujan/kabut */
+(function(){
+  var modes=["Cerah","Mendung","Hujan","Kabut"], i=0;
+  var ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:15;transition:background 1.5s";
+  document.body.appendChild(ov);
+  var rain=document.createElement("canvas");
+  rain.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:16;display:none";
+  document.body.appendChild(rain);
+  var btn=document.createElement("button"); btn.textContent="Cuaca: Cerah";
+  btn.style.cssText="position:fixed;left:14px;bottom:240px;z-index:20;padding:9px 16px;border:0;border-radius:999px;background:#00435c;color:#fff;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)";
+  document.body.appendChild(btn);
+  var drops=[]; for(var k=0;k<220;k++)drops.push([Math.random(),Math.random()]);
+  function drawRain(){
+    if(modes[i]!=="Hujan")return;
+    rain.width=innerWidth; rain.height=innerHeight;
+    var c=rain.getContext("2d"); c.strokeStyle="rgba(180,210,240,.55)"; c.lineWidth=1.4; c.beginPath();
+    drops.forEach(function(d){var x=d[0]*innerWidth,y=((d[1]+performance.now()/900)%1)*innerHeight;
+      c.moveTo(x,y); c.lineTo(x-4,y+16);});
+    c.stroke(); requestAnimationFrame(drawRain);
+  }
+  btn.onclick=function(){
+    i=(i+1)%4; btn.textContent="Cuaca: "+modes[i];
+    ov.style.background=["transparent","rgba(90,105,125,.28)","rgba(60,80,110,.32)","rgba(220,228,235,.45)"][i];
+    rain.style.display=modes[i]==="Hujan"?"block":"none";
+    if(modes[i]==="Hujan")drawRain();
+  };
+})();
+
 })();
 
 /* ===== ASTA CITY LIFE LAYER (v2.1) — kota hidup =====
