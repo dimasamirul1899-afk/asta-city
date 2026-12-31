@@ -4920,7 +4920,9 @@ window.astaLoadGLB=function(url,px,pz,scale,rotY){
       if(mat&&mat.pbrMetallicRoughness&&mat.pbrMetallicRoughness.baseColorFactor){
         var c=mat.pbrMetallicRoughness.baseColorFactor;
         col=(Math.round(c[0]*255)<<16)|(Math.round(c[1]*255)<<8)|Math.round(c[2]*255);}
-      ze(g,col,px,0,pz,scale,scale,scale,rotY); made++;
+      var im=new Dr(g,new On({color:col,roughness:.85}),1);
+      var dm=new tn; dm.position.set(px,0,pz); dm.rotation.y=rotY; dm.scale.set(scale,scale,scale); dm.updateMatrix();
+      im.setMatrixAt(0,dm.matrix); im.castShadow=im.receiveShadow=true; Tn.add(im); made++;
     })});
     return made;
   });
