@@ -4889,11 +4889,11 @@ for(var i=0;i<16;i++){var a=i*Yt/16;
 
 /* P7-02 perumahan Hunian Selatan + kawasan industri */
 for(var i=0;i<12;i++){var th=(-20+(i%6)*1.4)*Ce/180, rr=i<6?1268:1292;
-  ps(rr*H(th),rr*W(th),16,13,7+(i%3),-th,i%2?CREAM:WHITE,i%3?ORANGE:TEAL);}
+  ps(rr*H(th),rr*W(th),16,13,7+(i%3),th,i%2?CREAM:WHITE,i%3?ORANGE:TEAL);}
 sign("Hunian Asta",-370,6,1250,.85,0); je(Dt,-370,3,1250,.18,6);
 dn("Hunian Asta",-370,1250,-370,1310,30,"home");
 [[1202,1121],[1250,1068],[1295,1012],[1338,955]].forEach(function(c){
-  ps(c[0],c[1],44,30,12,-Math.atan2(c[0],c[1]),STONE,DEEP);
+  ps(c[0],c[1],44,30,12,Math.atan2(c[0],c[1]),STONE,DEEP);
   je(Dt,c[0]+14,9,c[1]-6,1.6,18);});
 sign("Sentra Industri Asta",1285,8,1040,.9,0); je(Dt,1285,4,1040,.18,8);
 dn("Sentra Industri Asta",1285,1040,1285,1100,30,"factory");
