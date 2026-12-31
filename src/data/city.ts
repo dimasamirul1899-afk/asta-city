@@ -108,7 +108,7 @@ export const UTILITIES: Asset[] = ([
   ['Universitas Asta', 'pendidikan', 320, -1450, 'Dinas Pendidikan', 'Rektorat + 2 gedung fakultas, plaza akademik.', ['universitas','kampus']],
   ['Asta City Mall', 'perdagangan', -1400, 316, 'Dinas Perdagangan', 'Pusat perbelanjaan fasad kaca 4 lantai.', ['mall','belanja']],
   ['Hunian Asta', 'perumahan', -370, 1250, 'Dinas Perumahan', '12 rumah tapak kawasan hunian selatan.', ['perumahan','hunian']],
-  ['Sentra Industri Asta', 'industri', 1285, 1154, 'Dinas Perindustrian', '4 pabrik + cerobong kawasan industri tenggara.', ['industri','pabrik']],
+  ['Sentra Industri Asta', 'industri', 1285, 1040, 'Dinas Perindustrian', '4 pabrik + cerobong kawasan industri tenggara.', ['industri','pabrik']],
   ['Miniatur Masjid GLB', 'landmark', 215, 165, 'Gubernur Asta City', 'Model GLB masjid dimuat loader GLB kota skala 0,45.', ['glb','miniatur']],
   ['Avanza Bung Asta', 'kendaraan', 14, 54, 'Gubernur Asta City', 'Avanza mesh OBJ Bung Asta dikonversi GLB, parkir selatan masjid dekat air mancur.', ['avanza','glb','parkir']],
   ['Musholla Dermaga Selatan', 'ibadah', 34, 648, 'Takmir Masjid Agung', 'Musholla + toilet publik di Dermaga Selatan.', ['musholla']],
