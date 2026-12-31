@@ -4898,6 +4898,48 @@ for(var i=0;i<4;i++){var ix=1180+i*70, iz=1180;
 sign("Sentra Industri Asta",1285,14.5,1180,.9,0);
 dn("Sentra Industri Asta",1285,1180,1285,1240,30,"factory");
 
+/* Loader GLB kota: window.astaLoadGLB(url,x,z,skala,rotY) + tombol file */
+window.astaLoadGLB=function(url,px,pz,scale,rotY){
+  scale=scale||1; rotY=rotY||0;
+  return fetch(url).then(function(r){return r.arrayBuffer()}).then(function(buf){
+    var dv=new DataView(buf), jsonLen=dv.getUint32(12,true);
+    var gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jsonLen)));
+    var binOff=20+jsonLen+8;
+    function acc(i){var a=gltf.accessors[i],bv=gltf.bufferViews[a.bufferView];
+      var comp={5126:Float32Array,5123:Uint16Array,5125:Uint32Array}[a.componentType];
+      var n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];
+      return new comp(buf,binOff+(bv.byteOffset||0)+(a.byteOffset||0),a.count*n);}
+    var made=0;
+    (gltf.meshes||[]).forEach(function(mesh){mesh.primitives.forEach(function(pr){
+      var pos=acc(pr.attributes.POSITION);
+      var g=new mi(1,4,3), Attr=g.attributes.position.constructor;
+      g.setAttribute("position",new Attr(pos,3));
+      if(pr.attributes.NORMAL)g.setAttribute("normal",new Attr(acc(pr.attributes.NORMAL),3));
+      if(pr.indices!==undefined)g.setIndex(Array.from(acc(pr.indices)));
+      var col=CREAM, mat=gltf.materials&&gltf.materials[pr.material];
+      if(mat&&mat.pbrMetallicRoughness&&mat.pbrMetallicRoughness.baseColorFactor){
+        var c=mat.pbrMetallicRoughness.baseColorFactor;
+        col=(Math.round(c[0]*255)<<16)|(Math.round(c[1]*255)<<8)|Math.round(c[2]*255);}
+      ze(g,col,px,0,pz,scale,scale,scale,rotY); made++;
+    })});
+    return made;
+  });
+};
+(function(){
+  var inp=document.createElement("input"); inp.type="file"; inp.accept=".glb"; inp.style.display="none";
+  document.body.appendChild(inp);
+  var btn=document.createElement("button"); btn.textContent="Muat GLB";
+  btn.style.cssText="position:fixed;left:14px;bottom:132px;z-index:20;padding:9px 16px;border:0;border-radius:999px;background:#00435c;color:#fff;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)";
+  document.body.appendChild(btn);
+  btn.onclick=function(){inp.click()};
+  inp.onchange=function(){var f=inp.files[0]; if(!f)return;
+    window.astaLoadGLB(URL.createObjectURL(f),120,120,1,0).then(function(n){
+      btn.textContent="GLB dimuat ("+n+" mesh)";});};
+  window.astaLoadGLB("/assets/masjid-agung-asta-city.glb",190,190,.45,0);
+})();
+sign("Miniatur Masjid (GLB)",190,22,190,.8,0);
+dn("Miniatur Masjid GLB",190,190,190,250,26,"landmark");
+
 })();
 
 /* ===== ASTA CITY LIFE LAYER (v2.1) — kota hidup =====

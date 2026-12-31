@@ -109,6 +109,7 @@ export const UTILITIES: Asset[] = ([
   ['Asta City Mall', 'perdagangan', -1400, 316, 'Dinas Perdagangan', 'Pusat perbelanjaan fasad kaca 4 lantai.', ['mall','belanja']],
   ['Hunian Asta', 'perumahan', -330, 1262, 'Dinas Perumahan', '12 rumah tapak kawasan hunian selatan.', ['perumahan','hunian']],
   ['Sentra Industri Asta', 'industri', 1285, 1180, 'Dinas Perindustrian', '4 pabrik + cerobong kawasan industri tenggara.', ['industri','pabrik']],
+  ['Miniatur Masjid GLB', 'landmark', 190, 190, 'Gubernur Asta City', 'Model GLB masjid dimuat loader GLB kota skala 0,45.', ['glb','miniatur']],
   ['Musholla Dermaga Selatan', 'ibadah', 34, 648, 'Takmir Masjid Agung', 'Musholla + toilet publik di Dermaga Selatan.', ['musholla']],
   ['Hutan Kota Danau Lembah', 'lingkungan', 1120, -1080, 'Dinas Lingkungan', '64 pohon peneduh di tepian Danau Lembah.', ['hutan-kota', 'danau']],
 ] as const).map(([name, category, x, z, owner, description, tags]) => ({
