@@ -4888,15 +4888,15 @@ for(var i=0;i<16;i++){var a=i*Yt/16;
 
 
 /* P7-02 perumahan Hunian Selatan + kawasan industri */
-for(var i=0;i<12;i++){var hx=-420+(i%6)*36, hz=1240+Math.floor(i/6)*44;
+for(var i=0;i<12;i++){var hx=-460+(i%6)*36, hz=1228+Math.floor(i/6)*44;
   ps(hx,hz,16,13,7+(i%3),0,i%2?CREAM:WHITE,i%3?ORANGE:TEAL);}
-sign("Hunian Asta",-330,9.5,1240,.85,0);
-dn("Hunian Asta",-330,1262,-330,1322,30,"home");
-for(var i=0;i<4;i++){var ix=1180+i*70, iz=1180;
+sign("Hunian Asta",-370,6,1250,.85,0);
+dn("Hunian Asta",-370,1250,-370,1310,30,"home");
+for(var i=0;i<4;i++){var ix=1180+i*70, iz=1154;
   ps(ix,iz,44,30,12,0,STONE,DEEP);
   je(Dt,ix+16,iz-8,1.6,18);}
-sign("Sentra Industri Asta",1285,14.5,1180,.9,0);
-dn("Sentra Industri Asta",1285,1180,1285,1240,30,"factory");
+sign("Sentra Industri Asta",1285,8,1154,.9,0);
+dn("Sentra Industri Asta",1285,1154,1285,1214,30,"factory");
 
 /* Loader GLB kota: window.astaLoadGLB(url,x,z,skala,rotY) + tombol file */
 window.astaLoadGLB=function(url,px,pz,scale,rotY){
@@ -4937,20 +4937,20 @@ window.astaLoadGLB=function(url,px,pz,scale,rotY){
   inp.onchange=function(){var f=inp.files[0]; if(!f)return;
     window.astaLoadGLB(URL.createObjectURL(f),120,120,1,0).then(function(n){
       btn.textContent="GLB dimuat ("+n+" mesh)";});};
-  window.astaLoadGLB("/assets/masjid-agung-asta-city.glb",190,190,.45,0);
-  window.astaLoadGLB("/assets/avanza.glb",0,54,1.4,0);
+  window.astaLoadGLB("/assets/masjid-agung-asta-city.glb",215,165,.45,0);
+  window.astaLoadGLB("/assets/avanza.glb",14,54,1,0);
 })();
-sign("Miniatur Masjid (GLB)",190,22,190,.8,0);
-sign("Avanza Bung Asta",0,4,54,.8,0);
-dn("Avanza Bung Asta",0,54,0,98,22,"car");
-ne(0,5,54,1.6,.8,1.6,RED);
-dn("Miniatur Masjid GLB",190,190,190,250,26,"landmark");
+sign("Miniatur Masjid (GLB)",215,22,165,.8,0);
+sign("Avanza Bung Asta",14,3.4,54,.8,0);
+dn("Avanza Bung Asta",14,54,14,98,22,"car");
+ne(RED,14,3,54,1.6,.8,1.6);
+dn("Miniatur Masjid GLB",215,165,215,225,26,"landmark");
 
 /* Pohon mangga GLB Bung Asta: plaza + promenade kanal */
 (function(){
   var spots=[];
   for(var i=0;i<16;i++){var a=i/16*Yt; spots.push([H(a)*50,W(a)*50]);}
-  for(var i=0;i<8;i++){var a=i/8*Yt+.1; spots.push([H(a)*580,W(a)*580]); spots.push([H(a)*628,W(a)*628]);}
+  for(var i=0;i<8;i++){var a=i/8*Yt+.1; spots.push([H(a)*580,W(a)*580]); spots.push([H(a)*634,W(a)*634]);}
   spots.forEach(function(s,i){window.astaLoadGLB("/assets/pohon-mangga.glb",s[0],s[1],1.15,(i%7)*.9);});
 })();
 
