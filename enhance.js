@@ -522,12 +522,12 @@ window.astaLoadGLB=function(url,px,pz,scale,rotY){
     window.astaLoadGLB(URL.createObjectURL(f),120,120,1,0).then(function(n){
       btn.textContent="GLB dimuat ("+n+" mesh)";});};
   window.astaLoadGLB("/assets/masjid-agung-asta-city.glb",190,190,.45,0);
-  window.astaLoadGLB("/assets/avanza.glb",14,46,1,0);
+  window.astaLoadGLB("/assets/avanza.glb",0,54,1.4,0);
 })();
 sign("Miniatur Masjid (GLB)",190,22,190,.8,0);
-sign("Avanza Bung Asta",14,3.2,46,.7,0);
-dn("Avanza Bung Asta",14,46,14,90,22,"car");
-ne(14,4.2,46,1.6,.8,1.6,RED);
+sign("Avanza Bung Asta",0,4,54,.8,0);
+dn("Avanza Bung Asta",0,54,0,98,22,"car");
+ne(0,5,54,1.6,.8,1.6,RED);
 dn("Miniatur Masjid GLB",190,190,190,250,26,"landmark");
 
 /* Pohon mangga GLB Bung Asta: plaza + promenade kanal */
